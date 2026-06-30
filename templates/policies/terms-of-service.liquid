@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terms of Service - {{ shop.name }}</title>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    {% section 'header' %}
+    <main class="section">
+      <span class="eyebrow">Policy</span>
+      <h1>Terms of Service</h1>
+      <div class="lead">{{ shop.policy_terms_of_service.content | default: 'This store has not yet added Terms of Service. Use the Shopify admin to insert your terms.' }}</div>
+    </main>
+    {% section 'footer' %}
+    {{ 'theme.js' | asset_url | script_tag }}
+    {{ content_for_footer }}
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{% comment %} small product card snippet used on index {% endcomment %}
+
+<article class="tile">
+  <a href="{{ product.url }}">
+    {% if product.featured_image %}
+      <img src="{{ product.featured_image | img_url: '600x' }}" alt="{{ product.title }}">
+    {% endif %}
+    <h3>{{ product.title }}</h3>
+    <div class="price">{{ product.price | money }}</div>
+  </a>
+</article>

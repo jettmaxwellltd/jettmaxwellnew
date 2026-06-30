@@ -1,0 +1,19 @@
+{% section 'hero' %}
+
+<section class="section">
+  <div class="section grid two">
+    <div>
+      <span class="eyebrow">Collection</span>
+      <h1>Featured products</h1>
+      <p class="lead">Filtered reusable hearing protection for clear sound, comfort, and everyday noise reduction.</p>
+      <div class="actions">
+        <a class="button" href="{{ routes.collections_url }}">Shop all</a>
+      </div>
+    </div>
+    <div class="grid three">
+      {% for product in collections.frontpage.products limit:3 %}
+        {% include 'product-card' with product %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

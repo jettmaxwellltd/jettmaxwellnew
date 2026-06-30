@@ -1,0 +1,15 @@
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [],
+  "presets": [{"name":"Footer"}]
+}
+{% endschema %}
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>{{ shop.name }}</span>
+    <span>{{ shop.email }}</span>
+    <span>{{ 'now' | date: "%Y" }}</span>
+  </div>
+</footer>

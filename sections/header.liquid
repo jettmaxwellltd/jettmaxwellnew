@@ -1,0 +1,29 @@
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    }
+  ],
+  "blocks": [],
+  "presets": [{"name":"Header"}]
+}
+{% endschema %}
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="{{ shop.url }}"><img class="logo" src="{{ section.settings.logo | img_url: '480x' }}" alt="{{ shop.name }}"></a>
+    <nav class="nav-links">
+      <a href="{{ routes.root_url }}">Home</a>
+      <a href="{{ routes.collections_url }}">Catalog</a>
+      <a href="/collections/all">Shop</a>
+      <a href="{{ routes.pages_url }}about">About Us</a>
+      <a href="{{ routes.pages_url }}retail">Retail</a>
+      <a href="{{ routes.blogs_url }}">Blog</a>
+      <a href="{{ routes.cart_url }}">Cart</a>
+    </nav>
+  </div>
+</header>

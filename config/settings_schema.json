@@ -1,0 +1,10 @@
+{
+  "name": "Jett Maxwell Theme",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    }
+  ]
+}

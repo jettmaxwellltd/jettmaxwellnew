@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Policies - {{ shop.name }}</title>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    {% section 'header' %}
+    <main class="section">
+      <span class="eyebrow">Policy</span>
+      <h1>Shipping Policy</h1>
+      <div class="lead">{{ shop.policy_shipping.content | default: 'This store has not yet added a shipping policy. Use the Shopify admin to insert your shipping terms.' }}</div>
+    </main>
+    {% section 'footer' %}
+    {{ 'theme.js' | asset_url | script_tag }}
+    {{ content_for_footer }}
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{% schema %}
+{
+  "name": "Product template",
+  "settings": [],
+  "blocks": [],
+  "presets": [{"name":"Product template"}]
+}
+{% endschema %}
+
+{% assign product = product %}
+
+<section class="section grid two">
+  <div class="media-card">
+    {% if product.featured_image %}
+      <img src="{{ product.featured_image | img_url: '1200x' }}" alt="{{ product.title }}">
+    {% endif %}
+  </div>
+  <div>
+    <span class="eyebrow">{{ product.type }}</span>
+    <h1>{{ product.title }}</h1>
+    <p class="lead">{{ product.description | strip_html | truncate: 240 }}</p>
+
+    <form method="post" action="/cart/add">
+      <select name="id">
+        {% for variant in product.variants %}
+          <option value="{{ variant.id }}">{{ variant.title }} — {{ variant.price | money }}</option>
+        {% endfor %}
+      </select>
+      <div class="actions">
+        <button class="button" type="submit" data-toast="Added to cart">Add to cart</button>
+        <a class="button secondary" href="/collections/all">Back to shop</a>
+      </div>
+    </form>
+  </div>
+</section>
